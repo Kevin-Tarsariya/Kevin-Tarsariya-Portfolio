@@ -11,6 +11,47 @@ function normalizeUrl(url?: string): string | undefined {
 
 export const projectsData: ProjectItem[] = [
   {
+    id: "6",
+    title: "Online E-Commerce Store - KStore",
+    category: "Web",
+    shortDescription:
+      "Full-stack MERN e-commerce platform built with React.js, Vite, Tailwind CSS, Node.js, Express.js, MongoDB Atlas, and Razorpay payments.",
+    detailedExplanation:
+      "Full-stack MERN (MongoDB Atlas, Express.js, React.js, Node.js) e-commerce platform with Vite, Tailwind CSS, Framer Motion animations, and Lucide React icons. Features JWT & bcrypt authentication, Razorpay payment integration, Cloudinary image storage, Nodemailer email notifications, and Helmet, CORS, and rate-limiting security. Deployed on Vercel (Frontend) and Render (Backend).",
+    technologies: [
+      "React.js",
+      "Vite",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Lucide React",
+      "Node.js",
+      "Express.js",
+      "MongoDB Atlas",
+      "Mongoose",
+      "JWT",
+      "bcrypt",
+      "Razorpay",
+      "Cloudinary",
+      "Nodemailer",
+      "Helmet",
+    ],
+    status: "Live",
+    previewImage:
+      "https://s0.wp.com/mshots/v1/https%3A%2F%2Fkstore-ecommerce.vercel.app%2F?w=1200",
+    gallery: [
+      {
+        src: "https://s0.wp.com/mshots/v1/https%3A%2F%2Fkstore-ecommerce.vercel.app%2F?w=1200",
+        alt: "Online E-Commerce Store - KStore screenshot",
+      },
+    ],
+    github: {
+      frontend: normalizeUrl("https://github.com/Kevin-Tarsariya/KStore-Ecommerce"),
+      backend: normalizeUrl(""),
+    },
+    liveUrl: normalizeUrl("https://kstore-ecommerce.vercel.app/"),
+    featured: false,
+  },
+  {
     id: "1",
     title: "Learning Management System (LMS) - Brainera",
     category: "Web",
@@ -75,38 +116,6 @@ export const projectsData: ProjectItem[] = [
     featured: true,
   },
   {
-    id: "3",
-    title: "PulseTalk - Polished Real-Time Chat App",
-    category: "Web",
-    shortDescription:
-      "Polished full-stack real-time chat application featuring instant messaging, responsive modern UI, Lucide icons, Express backend, and deployed on Render with Cloudflare CDN.",
-    detailedExplanation:
-      "Real-time messaging web application built with React, Node.js, and Express. Designed with a responsive modern UI, Lucide icons, and deployed on Render with Cloudflare CDN.",
-    technologies: [
-      "React",
-      "Node.js",
-      "Express",
-      "Lucide",
-      "Cloudflare",
-      "Render",
-    ],
-    status: "Live",
-    previewImage:
-      "https://res.cloudinary.com/dd8btq4l2/image/upload/v1791987538/0e326a79-f9d3-4f88-8a31-2644881de2a4.png",
-    gallery: [
-      {
-        src: "https://res.cloudinary.com/dd8btq4l2/image/upload/v1791987538/0e326a79-f9d3-4f88-8a31-2644881de2a4.png",
-        alt: "PulseTalk - Polished Real-Time Chat App screenshot",
-      },
-    ],
-    github: {
-      frontend: normalizeUrl("https://github.com/Kevin-Tarsariya/Pulsetalk-Frontend"),
-      backend: normalizeUrl("https://github.com/Kevin-Tarsariya/Pulsetalk-Backend"),
-    },
-    liveUrl: normalizeUrl("https://pulsetalk-frontend.onrender.com/"),
-    featured: true,
-  },
-  {
     id: "4",
     title: "We Love PDF - Comprehensive PDF Utility Platform",
     category: "Web",
@@ -146,6 +155,38 @@ export const projectsData: ProjectItem[] = [
     featured: true,
   },
   {
+    id: "3",
+    title: "PulseTalk - Polished Real-Time Chat App",
+    category: "Web",
+    shortDescription:
+      "Polished full-stack real-time chat application featuring instant messaging, responsive modern UI, Lucide icons, Express backend, and deployed on Render with Cloudflare CDN.",
+    detailedExplanation:
+      "Real-time messaging web application built with React, Node.js, and Express. Designed with a responsive modern UI, Lucide icons, and deployed on Render with Cloudflare CDN.",
+    technologies: [
+      "React",
+      "Node.js",
+      "Express",
+      "Lucide",
+      "Cloudflare",
+      "Render",
+    ],
+    status: "Live",
+    previewImage:
+      "https://res.cloudinary.com/dd8btq4l2/image/upload/v1791987538/0e326a79-f9d3-4f88-8a31-2644881de2a4.png",
+    gallery: [
+      {
+        src: "https://res.cloudinary.com/dd8btq4l2/image/upload/v1791987538/0e326a79-f9d3-4f88-8a31-2644881de2a4.png",
+        alt: "PulseTalk - Polished Real-Time Chat App screenshot",
+      },
+    ],
+    github: {
+      frontend: normalizeUrl("https://github.com/Kevin-Tarsariya/Pulsetalk-Frontend"),
+      backend: normalizeUrl("https://github.com/Kevin-Tarsariya/Pulsetalk-Backend"),
+    },
+    liveUrl: normalizeUrl("https://pulsetalk-frontend.onrender.com/"),
+    featured: true,
+  },
+  {
     id: "5",
     title: "Portfolio Website",
     category: "Web",
@@ -168,31 +209,6 @@ export const projectsData: ProjectItem[] = [
       backend: normalizeUrl(""),
     },
     liveUrl: normalizeUrl("#"),
-    featured: false,
-  },
-  {
-    id: "6",
-    title: "Online E-Commerce Store - KStore",
-    category: "Web",
-    shortDescription:
-      "E-commerce platform Kstore is an online shopping site developed in HTML, CSS, and JavaScript.",
-    detailedExplanation:
-      "Responsive online shopping storefront built from scratch with semantic HTML, custom CSS layouts, and interactive JavaScript.",
-    technologies: ["HTML", "CSS", "JavaScript"],
-    status: "Live",
-    previewImage:
-      "https://res.cloudinary.com/dd8btq4l2/image/upload/v1775669824/7c18913e-0212-428a-bc12-0ef5d949ecfe.png",
-    gallery: [
-      {
-        src: "https://res.cloudinary.com/dd8btq4l2/image/upload/v1775669824/7c18913e-0212-428a-bc12-0ef5d949ecfe.png",
-        alt: "Online E-Commerce Store - KStore screenshot",
-      },
-    ],
-    github: {
-      frontend: normalizeUrl("https://github.com/Kevin-Tarsariya/kstore-full-Website"),
-      backend: normalizeUrl(""),
-    },
-    liveUrl: normalizeUrl("https://kworld-kstore.netlify.app/"),
     featured: false,
   },
   {
