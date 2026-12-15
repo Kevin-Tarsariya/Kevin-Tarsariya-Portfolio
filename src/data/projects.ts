@@ -1,6 +1,11 @@
 import type { ProjectCategory, ProjectItem } from "@/types/project.types";
 
-export const projectCategories: ProjectCategory[] = ["All", "Web", "React js"];
+export const projectCategories: ProjectCategory[] = [
+  "All",
+  "Full Stack",
+  "Real-Time & SaaS",
+  "Frontend & UI",
+];
 
 function normalizeUrl(url?: string): string | undefined {
   if (!url || url === "#" || url === "/" || url.trim() === "") {
@@ -13,7 +18,7 @@ export const projectsData: ProjectItem[] = [
   {
     id: "6",
     title: "Online E-Commerce Store - KStore",
-    category: "Web",
+    category: "Full Stack",
     shortDescription:
       "Full-stack MERN e-commerce platform built with React.js, Vite, Tailwind CSS, Node.js, Express.js, MongoDB Atlas, and Razorpay payments.",
     detailedExplanation:
@@ -54,7 +59,7 @@ export const projectsData: ProjectItem[] = [
   {
     id: "1",
     title: "Learning Management System (LMS) - Brainera",
-    category: "Web",
+    category: "Full Stack",
     shortDescription:
       "Full-stack LMS platform with course management, authentication, quizzes, and student dashboard.",
     detailedExplanation:
@@ -86,7 +91,7 @@ export const projectsData: ProjectItem[] = [
   {
     id: "2",
     title: "Bookora (MERN Stack)",
-    category: "Web",
+    category: "Full Stack",
     shortDescription:
       "Full-stack online book store with user authentication, book browsing, cart system, and order management. Built using MERN stack with secure APIs and responsive UI.",
     detailedExplanation:
@@ -118,7 +123,7 @@ export const projectsData: ProjectItem[] = [
   {
     id: "4",
     title: "We Love PDF - Comprehensive PDF Utility Platform",
-    category: "Web",
+    category: "Real-Time & SaaS",
     shortDescription:
       "Full-featured PDF processing suite supporting PDF merging, manipulation, conversions, background queues, and secure user management built with React, Express, MongoDB, and Redis/BullMQ.",
     detailedExplanation:
@@ -157,7 +162,7 @@ export const projectsData: ProjectItem[] = [
   {
     id: "3",
     title: "PulseTalk - Polished Real-Time Chat App",
-    category: "Web",
+    category: "Real-Time & SaaS",
     shortDescription:
       "Polished full-stack real-time chat application featuring instant messaging, responsive modern UI, Lucide icons, Express backend, and deployed on Render with Cloudflare CDN.",
     detailedExplanation:
@@ -189,7 +194,7 @@ export const projectsData: ProjectItem[] = [
   {
     id: "5",
     title: "Portfolio Website",
-    category: "Web",
+    category: "Frontend & UI",
     shortDescription:
       "Modern responsive portfolio with animations, project filters, and resume download feature.",
     detailedExplanation:
@@ -214,7 +219,7 @@ export const projectsData: ProjectItem[] = [
   {
     id: "7",
     title: "Online Book Store (Angular Version)",
-    category: "Web",
+    category: "Full Stack",
     shortDescription:
       "Angular-based online bookstore with dynamic UI, routing, and REST API integration. Features include book listing, search functionality, user login, and cart system.",
     detailedExplanation:
@@ -246,7 +251,7 @@ export const projectsData: ProjectItem[] = [
   {
     id: "8",
     title: "Textutils",
-    category: "React js",
+    category: "Frontend & UI",
     shortDescription:
       "Textutils is a modern and responsive text utility web application built with React and Bootstrap. It allows users to quickly perform common text operations such as case conversion, word/character counting, and clearing text — all in a clean, user-friendly interface.",
     detailedExplanation:

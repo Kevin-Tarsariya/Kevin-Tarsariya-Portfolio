@@ -13,7 +13,7 @@ export const personalInfo: PersonalInfo = {
   bio: "Building scalable web applications and exploring cloud technologies to create modern, high-performance digital solutions.",
 
   email: "kevintarsariya913@gmail.com",
-  location: "Surat, Gujarat, India",
+  location: "Pune, Maharashtra, India",
 
   about: {
     long: "I am Kevin Tarsariya, currently pursuing a Master of Computer Applications (MCA) with a focus on Cloud Computing at MIT Art, Design and Technology University. With a Bachelor of Computer Applications (BCA) foundation, I specialize in full-stack web development using MongoDB, Express.js, React.js, Node.js, and RESTful APIs. I am also developing my expertise in cloud computing and AWS to build scalable, reliable, and efficient applications.",

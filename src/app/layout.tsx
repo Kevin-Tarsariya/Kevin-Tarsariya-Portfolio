@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   ),
   title: "Kevin Tarsariya — Full Stack & MERN Stack Developer Portfolio",
   description:
-    "Official portfolio of Kevin Tarsariya, a Full Stack, MERN Stack, React, and Frontend Developer from Surat, Gujarat, India.",
+    "Official portfolio of Kevin Tarsariya, a Full Stack, MERN Stack, React, and Frontend Developer from Pune, Maharashtra, India.",
   alternates: {
     canonical: "/",
   },
@@ -40,11 +40,11 @@ export const metadata: Metadata = {
     "kevin",
     "Kevin Tarsariya",
     "Kevin Tarsariya portfolio",
-    "Kevin Tarsariya Surat",
+    "Kevin Tarsariya Pune",
     "MERN Stack Developer",
     "React Developer",
     "Frontend Developer",
-    "Surat Web Developer",
+    "Pune Web Developer",
     "Gujarat Web Developer",
     "web development portfolio",
     "Full Stack Developer",
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Kevin Tarsariya — MERN Stack & Frontend Developer Portfolio",
     description:
-      "Kevin Tarsariya — MERN Stack Developer, React Developer, and Frontend Developer based in Surat, Gujarat, India.",
+      "Kevin Tarsariya — MERN Stack Developer, React Developer, and Frontend Developer based in Pune, Maharashtra, India.",
     type: "website",
     locale: "en_US",
   },
@@ -81,12 +81,39 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Kevin Tarsariya",
+    url:
+      process.env.NEXT_PUBLIC_SITE_URL ||
+      "https://kevin-tarsariya-portfolio.vercel.app",
+    jobTitle: "Full Stack & MERN Stack Developer",
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "MIT-ADT University",
+    },
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Pune",
+      addressRegion: "Maharashtra",
+      addressCountry: "IN",
+    },
+    sameAs: [
+      "https://github.com/Kevin-Tarsariya",
+    ],
+  };
+
   return (
     <html
       lang="en"
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} dark`}
     >
       <body className="min-h-screen bg-[#101010] text-[#F5F5F5] antialiased selection:bg-[#FF6B24]/30">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         {children}
       </body>
     </html>

@@ -1,6 +1,10 @@
 export type ProjectStatus = "Completed" | "Live" | "In Progress";
 
-export type ProjectCategory = "All" | "Web" | "React js";
+export type ProjectCategory =
+  | "All"
+  | "Full Stack"
+  | "Real-Time & SaaS"
+  | "Frontend & UI";
 
 export interface ProjectGalleryItem {
   src: string;

@@ -140,7 +140,7 @@ export function ContactSection() {
                   href={social.href}
                   target={social.external ? "_blank" : undefined}
                   rel={social.external ? "noopener noreferrer" : undefined}
-                  className="group glass-panel glass-panel-hover rounded-2xl p-5 flex items-center justify-between gap-4"
+                  className="group glass-panel glass-panel-hover rounded-2xl p-5 flex items-center justify-between gap-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-10px_rgba(255,107,36,0.25)]"
                 >
                   <div className="flex items-center gap-4 min-w-0">
                     <div className="w-12 h-12 rounded-xl bg-[#101010] border border-[#303030] group-hover:border-[#FF6B24] flex items-center justify-center text-[#FF6B24] shrink-0 transition-colors">
@@ -155,20 +155,20 @@ export function ContactSection() {
                       </p>
                     </div>
                   </div>
-                  <ArrowUpRight className="w-4 h-4 text-[#A1A1AA] group-hover:text-[#FF6B24] shrink-0 transition-colors" />
+                  <ArrowUpRight className="w-4 h-4 text-[#A1A1AA] group-hover:text-[#FF6B24] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 transition-all" />
                 </a>
               );
             })}
 
-            <div className="glass-panel rounded-2xl p-5 flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-[#101010] border border-[#303030] flex items-center justify-center text-[#FF6B24] shrink-0">
+            <div className="group glass-panel glass-panel-hover rounded-2xl p-5 flex items-center gap-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-10px_rgba(255,107,36,0.25)]">
+              <div className="w-12 h-12 rounded-xl bg-[#101010] border border-[#303030] group-hover:border-[#FF6B24] flex items-center justify-center text-[#FF6B24] shrink-0 transition-colors">
                 <MapPin className="w-5 h-5" />
               </div>
               <div>
                 <p className="text-xs font-mono uppercase tracking-wider text-[#A1A1AA]">
                   Location
                 </p>
-                <p className="mt-0.5 text-sm sm:text-base font-medium text-[#F5F5F5]">
+                <p className="mt-0.5 text-sm sm:text-base font-medium text-[#F5F5F5] group-hover:text-[#FF9A50] transition-colors">
                   {profileData.location}
                 </p>
               </div>

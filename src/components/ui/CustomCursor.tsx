@@ -17,8 +17,7 @@ function getCursorServerSnapshot() {
 }
 
 export function CustomCursor() {
-  const dotRef = useRef<HTMLDivElement>(null);
-  const ringRef = useRef<HTMLDivElement>(null);
+  const cursorRef = useRef<HTMLDivElement>(null);
   const enabled = useSyncExternalStore(
     emptySubscribe,
     getCursorSnapshot,
@@ -37,12 +36,8 @@ export function CustomCursor() {
       pointerState.y = -((e.clientY / window.innerHeight) * 2 - 1);
       setVisible(true);
 
-      const transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
-      if (dotRef.current) {
-        dotRef.current.style.transform = transform;
-      }
-      if (ringRef.current) {
-        ringRef.current.style.transform = transform;
+      if (cursorRef.current) {
+        cursorRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
       }
 
       const target = e.target as HTMLElement | null;
@@ -73,26 +68,21 @@ export function CustomCursor() {
   if (!enabled) return null;
 
   return (
-    <>
+    <div
+      ref={cursorRef}
+      aria-hidden="true"
+      className={`pointer-events-none fixed top-0 left-0 z-[9999] transition-opacity duration-150 ${
+        visible ? "opacity-100" : "opacity-0"
+      }`}
+    >
+      <div className="absolute -left-1 -top-1 w-2 h-2 rounded-full bg-[#FF6B24] shadow-[0_0_10px_#FF6B24]" />
       <div
-        ref={dotRef}
-        aria-hidden="true"
-        className={`pointer-events-none fixed top-0 left-0 z-[9999] -ml-1 -mt-1 w-2 h-2 rounded-full bg-[#FF6B24] shadow-[0_0_10px_#FF6B24] transition-opacity duration-150 ${
-          visible ? "opacity-100" : "opacity-0"
-        }`}
-      />
-
-      <div
-        ref={ringRef}
-        aria-hidden="true"
-        className={`pointer-events-none fixed top-0 left-0 z-[9998] -ml-5 -mt-5 w-10 h-10 rounded-full border transition-[border-color,background-color,box-shadow,opacity] duration-150 ${
-          visible ? "opacity-100" : "opacity-0"
-        } ${
+        className={`absolute rounded-full border transition-all duration-150 ${
           hovering
-            ? "scale-150 border-[#FF6B24] bg-[#FF6B24]/10 shadow-[0_0_20px_rgba(255,107,36,0.35)]"
-            : "scale-100 border-[#FF9A50]/50 bg-transparent"
+            ? "-left-7 -top-7 w-14 h-14 border-[#FF6B24] bg-[#FF6B24]/10 shadow-[0_0_20px_rgba(255,107,36,0.35)]"
+            : "-left-5 -top-5 w-10 h-10 border-[#FF9A50]/50 bg-transparent"
         }`}
       />
-    </>
+    </div>
   );
 }
