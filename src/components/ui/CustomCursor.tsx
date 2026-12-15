@@ -30,27 +30,19 @@ export function CustomCursor() {
   useEffect(() => {
     if (!enabled) return;
 
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-    let ringX = mouseX;
-    let ringY = mouseY;
-    let hasMoved = false;
-    let rafId = 0;
-
     const onMouseMove = (e: MouseEvent) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      if (!hasMoved) {
-        ringX = mouseX;
-        ringY = mouseY;
-        hasMoved = true;
-      }
+      const mouseX = e.clientX;
+      const mouseY = e.clientY;
       pointerState.x = (e.clientX / window.innerWidth) * 2 - 1;
       pointerState.y = -((e.clientY / window.innerHeight) * 2 - 1);
       setVisible(true);
 
+      const transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
       if (dotRef.current) {
-        dotRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+        dotRef.current.style.transform = transform;
+      }
+      if (ringRef.current) {
+        ringRef.current.style.transform = transform;
       }
 
       const target = e.target as HTMLElement | null;
@@ -64,26 +56,13 @@ export function CustomCursor() {
 
     const onMouseLeave = () => setVisible(false);
 
-    const animateRing = () => {
-      ringX += (mouseX - ringX) * 0.72;
-      ringY += (mouseY - ringY) * 0.72;
-
-      if (ringRef.current) {
-        ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
-      }
-
-      rafId = requestAnimationFrame(animateRing);
-    };
-
     document.addEventListener("pointermove", onMouseMove, {
       capture: true,
       passive: true,
     });
     document.addEventListener("mouseleave", onMouseLeave);
-    rafId = requestAnimationFrame(animateRing);
 
     return () => {
-      cancelAnimationFrame(rafId);
       document.removeEventListener("pointermove", onMouseMove, {
         capture: true,
       });
