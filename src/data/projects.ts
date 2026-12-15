@@ -112,7 +112,7 @@ export const projectsData: ProjectItem[] = [
       frontend: normalizeUrl("https://github.com/Kevin-Tarsariya/Bookora_frontend"),
       backend: normalizeUrl("https://github.com/Kevin-Tarsariya/Bookora_Backend"),
     },
-    liveUrl: normalizeUrl("https://bookora-frontend-pied.vercel.app/"),
+    liveUrl: normalizeUrl("https://bookora-bookstore.vercel.app/"),
     featured: true,
   },
   {
