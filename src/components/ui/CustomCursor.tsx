@@ -34,11 +34,17 @@ export function CustomCursor() {
     let mouseY = window.innerHeight / 2;
     let ringX = mouseX;
     let ringY = mouseY;
+    let hasMoved = false;
     let rafId = 0;
 
     const onMouseMove = (e: MouseEvent) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
+      if (!hasMoved) {
+        ringX = mouseX;
+        ringY = mouseY;
+        hasMoved = true;
+      }
       pointerState.x = (e.clientX / window.innerWidth) * 2 - 1;
       pointerState.y = -((e.clientY / window.innerHeight) * 2 - 1);
       setVisible(true);
@@ -59,8 +65,8 @@ export function CustomCursor() {
     const onMouseLeave = () => setVisible(false);
 
     const animateRing = () => {
-      ringX += (mouseX - ringX) * 0.42;
-      ringY += (mouseY - ringY) * 0.42;
+      ringX += (mouseX - ringX) * 0.72;
+      ringY += (mouseY - ringY) * 0.72;
 
       if (ringRef.current) {
         ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
