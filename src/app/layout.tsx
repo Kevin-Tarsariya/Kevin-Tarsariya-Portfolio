@@ -55,11 +55,19 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
   },
   openGraph: {
     title: "Kevin Tarsariya — MERN Stack & Frontend Developer Portfolio",
     description:
       "Kevin Tarsariya — MERN Stack Developer, React Developer, and Frontend Developer based in Pune, Maharashtra, India.",
+    url:
+      process.env.NEXT_PUBLIC_SITE_URL ||
+      "https://kevin-tarsariya-portfolio.vercel.app",
+    siteName: "Kevin Tarsariya Portfolio",
     type: "website",
     locale: "en_US",
   },
@@ -101,7 +109,17 @@ export default function RootLayout({
     },
     sameAs: [
       "https://github.com/Kevin-Tarsariya",
+      "https://www.linkedin.com/in/kevin-tarsariya/",
     ],
+  };
+
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Kevin Tarsariya Portfolio",
+    url:
+      process.env.NEXT_PUBLIC_SITE_URL ||
+      "https://kevin-tarsariya-portfolio.vercel.app",
   };
 
   return (
@@ -113,6 +131,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
         {children}
       </body>
